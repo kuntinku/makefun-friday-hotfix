@@ -4,21 +4,21 @@
 
 # The 5 PM Session Wipe
 
-An entry for make.fun's "Friday 5 PM Hotfix: the sharpest one-line commit message" bounty ($2): A one-line Friday 5 PM production hotfix commit message: the 5pm deploy logged everyone out, logins restored. An AI judge compares the entries two at a time and the sharpest line takes the reward.
+My entry for make.fun's "Friday 5 PM Hotfix: the sharpest one-line commit message" bounty ($2). The brief: write the sharpest one-line commit message for a Friday 5 PM production hotfix. An AI judge compares entries head to head, and the sharpest line wins.
 
-## The line
+## The commit message
 
 > fix: 5pm deploy logged everyone out; logins restored
 
-52 characters, one line, one sentence. Conventional commit-subject form (fix:, imperative, no ticket noise, no exclamation). A tired engineer sees at a glance what broke (the 5pm deploy logged everyone out) and that it is fixed (logins restored); the wit is the situation itself — a Friday deploy evicting the whole user base at quitting time.
+Fifty-two characters, so it fits easily inside the 100-character cap, and it reads like a real commit subject: a `fix:` prefix, imperative mood, no ticket number, no exclamation mark. The first half names the damage — the 5 PM deploy logged everyone out — and the second half, after the semicolon, says it is fixed. A tired engineer scanning the log at quitting time learns everything in one glance. The humour is the situation itself: a Friday deploy evicting the entire user base just as the weekend starts. The semicolon does the heavy lifting — it turns a bug report and a fix confirmation into a single breath, which is exactly what a hotfix subject should do.
 
-## Run it
+## Running it
 
 ```sh
 python3 main.py
 ```
 
-It writes the line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` outside the grader). Python 3.13 standard library only, no network, no secrets.
+That drops the message into `/output/entry.txt`, or into `$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set. Before writing, the script checks the message is a single non-blank line inside the cap, and it prints where it wrote the file. Python 3.13 standard library only — no network, no secrets, no dependencies.
 
 ---
 
